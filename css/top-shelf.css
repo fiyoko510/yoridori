@@ -368,6 +368,12 @@
   color: var(--color-note);
   font-weight: 400;
 }
+/* minneで見る・詳しく見る */
+.detail-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 10px;
+}
 .detail-link {
   display: inline-flex;
   align-items: center;
@@ -381,6 +387,23 @@
   font-family: 'Kaisei Opti', serif;
   font-weight: 700;
   font-size: 15px;
+}
+.flipbook-text .detail-links {
+  justify-content: center;
+}
+.detail-link:not(:only-child) {
+  padding: 4px 16px; /* 2つならぶときは、スマホでも横にならぶ幅にする */
+}
+.detail-link.is-second {
+  background: transparent;
+  box-shadow: inset 0 0 0 2px #2e7e81;
+  color: #2e7e81 !important;
+}
+/* 長い作品名は、ことばの切れ目で折り返す */
+.popup-book-right h3,
+.flipbook-text h3 {
+  text-wrap: balance;
+  word-break: auto-phrase;
 }
 /* 棚の作品を押すとひらく本 */
 .popup-book {

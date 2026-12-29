@@ -3,7 +3,7 @@
    1. 画面を押すと、花や木の実がはじける
    2. スクロールすると、ふわっと出てくる
    3. ページの中の移動（URLに「#名前」を残さない）
-   4. minneや作品のページへ行くとき、雲を抜ける
+   4. minne・作品・ゲームのページへ行くとき、雲を抜ける
    ======================================== */
 (function () {
   // 動きを減らす設定にしている人には、1・2・4の動きを出さない
@@ -177,17 +177,18 @@
     }
   }
 
-  /* ---------- 4. minneや作品のページへ行くとき、雲を抜ける ----------
+  /* ---------- 4. minne・作品・ゲームのページへ行くとき、雲を抜ける ----------
      リンクに class="through-clouds" をつけると、この動きになります。
      サイトの中のページでは、着いた側でも雲が晴れます（js/landing.js） */
-  var OUTSIDE_TIME = 1200; // minneなど外のページがひらくまで（1000 = 1秒）
+  var OUTSIDE_TIME = 1200; // minneやゲームなど、外のページがひらくまで（1000 = 1秒）
   var INSIDE_TIME = 700; // サイトの中のページがひらくまで。買う人を待たせないように短くする
+  var siteTop = new URL('../', document.currentScript.src).href; // このサイトのトップ。ゲームのページは、ここの外にある
   var warp = null;
   var rescueTimer;
 
   function startWarp(url) {
     if (warp) return;
-    var isInside = new URL(url).origin === location.origin;
+    var isInside = url.indexOf(siteTop) === 0;
     var time = isInside ? INSIDE_TIME : OUTSIDE_TIME;
 
     warp = document.createElement('div');
@@ -203,28 +204,24 @@
     document.documentElement.classList.add('is-warping');
 
     if (isInside) prefetch(url);
-    afterTime(time, function () {
+    afterWarp(time, function () {
       if (isInside) rememberLanding();
       openPage(url);
     });
     rescueTimer = setTimeout(clearWarp, 8000); // ページがひらかなかったときは、もとの画面にもどす
   }
-  // 絵を描くのに忙しいスマホでは setTimeout が遅れることがあるので、1コマごとにも時間を見て、早いほうで進む
-  function afterTime(time, action) {
-    var startTime = performance.now();
-    var done = false;
+  // 雲の動きがおわったら進む。忙しいスマホでは動きが遅れて始まるので、途中で切れないように「動きのおわり」を待つ。
+  // それでもおわらないときは、少しだけ待って先へ進む
+  var EXTRA_TIME = 600;
+  function afterWarp(time, action) {
+    var isDone = false;
     function finish() {
-      if (done) return;
-      done = true;
+      if (isDone) return;
+      isDone = true;
       action();
     }
-    function check() {
-      if (done) return;
-      if (performance.now() - startTime >= time) finish();
-      else requestAnimationFrame(check);
-    }
-    check();
-    setTimeout(finish, time);
+    warp.querySelector('.cloud-warp-light').addEventListener('animationend', finish);
+    setTimeout(finish, time + EXTRA_TIME);
   }
   function addLayer(className) {
     var layer = document.createElement('div');
@@ -308,6 +305,12 @@
     event.preventDefault();
     startWarp(link.href);
   });
+  // このファイルが届く前に押されていたら、ここで続きをする（js/landing.js の earlyTap）
+  if (window.earlyTap) {
+    earlyTap.isReady = true;
+    if (earlyTap.link && reduceMotion) location.href = earlyTap.link.href;
+    else if (earlyTap.link) startWarp(earlyTap.link.href);
+  }
   // 次のページから「もどる」で帰ってきたら、雲を晴らす
   addEventListener('pageshow', function (event) {
     if (event.persisted) clearWarp();

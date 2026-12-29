@@ -20,7 +20,7 @@ css/works.css               絵本・ゲームのページ
 css/privacy.css             プライバシーポリシー
 
 js/common.js                全ページ共通
-js/landing.js               商品・作品のページに着いたとき、雲を晴らす
+js/landing.js               いちばん先に読みこむもの（着いたときに雲を晴らす・早く押されたボタンをおぼえておく）
 js/top.js                   トップページ
 js/top-shelf.js             トップページの、作品のコーナー
 
@@ -33,9 +33,11 @@ img/                        写真・イラストと、母の作品の一覧（s
 
 - **商品ページを足す**：`gallery/` に商品の名前のフォルダを作り、`gallery/minitote/index.html` を写して直す。
 - **母の作品を足す**：写真を `img/` に入れて、`img/sakuhin.js` に書き足す。
-- **売れた・販売ページが変わった**：`img/sakuhin.js` の「しるし」と、`gallery/` の中のページのminneのリンクを直す。「しるし」が「販売中」で「リンク」がある作品は、棚から直接そのページへ行く。ほかの作品は、棚で本がひらく。
+- **売れた**：`img/sakuhin.js` の「しるし」を変える。「販売中」でなくなると、カードの「minneで見る」ボタンは自動で消える。`gallery/` の商品ページにもminneのボタンがあるので、そちらも直す。
+- **ゲームのアドレスが変わった**：`index.html` のそのゲームの `data-play`（カードの「あそんでみる」）と、`works/` のページのボタンを直す。
+- **minneのページが変わった**：`img/sakuhin.js` の「minne」と、`gallery/` の商品ページのリンクを直す。
 - **文章を足す**：フォントは使う文字だけ読みこんでいる。新しい漢字などを足したら、そのページの `fonts.googleapis.com` のリンクの `text=` にも足す。
-- **雲を抜ける動き**：リンクに `class="through-clouds"` をつける。長さは `js/common.js` の `OUTSIDE_TIME`（minneなど外のページ）と `INSIDE_TIME`（サイトの中のページ）。飛んでいくかけらの数は `js/common.js` の `count`。着いたページで雲が晴れるのは、`<head>` で `js/landing.js` を読みこんでいるページだけ。
+- **雲を抜ける動き**：リンクに `class="through-clouds"` をつける。長さは `js/common.js` の `OUTSIDE_TIME`（minneなど外のページ）と `INSIDE_TIME`（サイトの中のページ）。飛んでいくかけらの数は `js/common.js` の `count`。着いたページで雲が晴れるのと、電波が弱いときに早く押されたボタンにも雲を出すのは、`<head>` で `js/landing.js` を読みこんでいるページだけ。
 
 ## 名前のつけ方
 

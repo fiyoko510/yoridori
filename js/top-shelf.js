@@ -1,7 +1,7 @@
 /* ========================================
    作品のコーナー
    1. 母の作品を、一覧（img/sakuhin.js）から棚に並べる
-   2. 棚の作品を押すと、本がひらく（販売中の作品は、商品ページへ直接行く）
+   2. 棚の作品を押すと、本がひらく（販売中の作品にはminneへ、ゲームには遊ぶページへ行くボタンがつく）
    3. 本棚と「絵本をめくる」の切りかえ
    ======================================== */
 
@@ -18,7 +18,9 @@
 
   var works = [];
   SAKUHIN.split(/\r?\n/).forEach(function (line) {
-    var found = line.match(/^\s*(作品名|写真の説明|写真|見せ方|しるし|リンク|ひとこと)\s*[：:]\s*(.*?)\s*$/);
+    var found = line.match(
+      /^\s*(作品名|写真の説明|写真|見せ方|しるし|リンク|minne|ひとこと)\s*[：:]\s*(.*?)\s*$/
+    );
     if (!found) return;
     if (found[1] === '作品名') works.push({});
     if (works.length) works[works.length - 1][found[1]] = found[2];
@@ -57,12 +59,14 @@
       var tag = escapeHtml(work['しるし'] || '');
       var link = escapeHtml(work['リンク'] || '');
       var text = escapeHtml(escapeHtml(work['ひとこと'] || ''));
-      var opensPage = link && work['しるし'] === '販売中' ? ' opens-page through-clouds' : '';
-      var data = ' data-category="母の手しごと" data-text="' + text + '"';
+      var minne = work['しるし'] === '販売中' ? escapeHtml(work['minne'] || '') : ''; // 売れて「しるし」を変えると、ボタンも消える
+      var data =
+        ' data-category="母の手しごと" data-text="' +
+        text +
+        '"' +
+        (minne ? ' data-minne="' + minne + '"' : '');
       return (
-        (link
-          ? '<a href="' + link + '" class="shelf-item' + opensPage + '"'
-          : '<button type="button" class="shelf-item"') +
+        (link ? '<a href="' + link + '" class="shelf-item"' : '<button type="button" class="shelf-item"') +
         data +
         '>' +
         '<span class="shelf-item-stand">' +
@@ -110,6 +114,18 @@
   function textOf(item) {
     var tag = item.querySelector('.work-tag');
     var link = item.getAttribute('href');
+    var minne = item.dataset.minne;
+    var play = item.dataset.play;
+    var buttons =
+      (minne ? '<a class="detail-link through-clouds" href="' + minne + '">minneで見る</a>' : '') +
+      (play ? '<a class="detail-link through-clouds" href="' + play + '">あそんでみる</a>' : '') +
+      (link
+        ? '<a class="detail-link through-clouds' +
+          (minne || play ? ' is-second' : '') +
+          '" href="' +
+          link +
+          '">詳しく見る →</a>'
+        : '');
     return (
       '<div class="work-category">' +
       item.dataset.category +
@@ -119,7 +135,7 @@
       '</h3>' +
       (tag ? tag.outerHTML : '') +
       (item.dataset.text ? '<p>' + item.dataset.text + '</p>' : '') +
-      (link ? '<div><a class="detail-link through-clouds" href="' + link + '">詳しく見る →</a></div>' : '')
+      (buttons ? '<div class="detail-links">' + buttons + '</div>' : '')
     );
   }
 
@@ -165,10 +181,11 @@
     if (popup.hidden) return;
     if (event.key === 'Escape') closePopup();
     if (event.key === 'Tab') {
-      // ひらいている間は、「とじる」と「詳しく見る」の間だけを行き来する
-      var link = popup.querySelector('.detail-link');
+      // ひらいている間は、本の中のボタンの間だけを行き来する
+      var stops = [closeButton].concat(Array.from(popup.querySelectorAll('.detail-link')));
+      var now = stops.indexOf(document.activeElement);
       event.preventDefault();
-      (link && document.activeElement === closeButton ? link : closeButton).focus();
+      stops[(now + (event.shiftKey ? -1 : 1) + stops.length) % stops.length].focus();
     }
   });
   addEventListener('pageshow', function (event) {
@@ -176,7 +193,6 @@
   });
 
   document.querySelectorAll('.shelf-item').forEach(function (item) {
-    if (item.classList.contains('opens-page')) return; // 販売中の作品は、ふつうのリンクとして商品ページへ
     item.addEventListener('click', function (event) {
       if (event.ctrlKey || event.metaKey || event.shiftKey) return;
       event.preventDefault();
