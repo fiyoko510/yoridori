@@ -1,0 +1,716 @@
+/* ========================================
+   トップページ
+   ======================================== */
+section[id] {
+  position: relative;
+  overflow-x: clip;
+}
+body:focus,
+section[id]:focus {
+  outline: none; /* メニューから移動してきたとき、枠線を出さない */
+}
+.svg-filters {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  font-size: 15px;
+  font-weight: 400;
+}
+.site-nav a {
+  padding: 10px 0;
+  text-decoration: none;
+  color: #514f50;
+}
+.site-footer {
+  background: linear-gradient(180deg, #fbf8f1 0, #ffffff 220px);
+}
+
+/* ---------- 見出し ---------- */
+.section-inner {
+  position: relative;
+  max-width: 1040px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.section-heading {
+  text-align: center;
+}
+.section-title {
+  margin: 4px 0 0;
+  font-family: 'Kaisei Opti', serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: #3b9a9d;
+}
+
+/* ---------- 飾りの動き ---------- */
+/* 光のつぶ。1つずつの場所・大きさ・速さは HTML の style に書いています */
+.sparkles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.sparkle {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 240, 196, 0.5);
+  filter: blur(14px);
+  opacity: 0;
+  animation: sparkle-rise ease-in-out infinite;
+}
+@keyframes sparkle-rise {
+  0% {
+    transform: translate(0, 0) rotate(-30deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.95;
+  }
+  45% {
+    opacity: 0.35;
+  }
+  70% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(280px, -340px) rotate(-30deg);
+    opacity: 0;
+  }
+}
+/* くるくる回る花・葉・木の実。場所と速さは HTML の style に書いています */
+.ornament {
+  position: absolute;
+  perspective: 500px;
+}
+.spinning {
+  animation: spin linear infinite;
+}
+@keyframes spin {
+  from {
+    transform: rotateY(0);
+  }
+  to {
+    transform: rotateY(360deg);
+  }
+}
+.floating {
+  animation: float 3.2s ease-in-out infinite;
+}
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+.drifting-cloud {
+  position: absolute;
+  left: 0;
+  animation: cloud-drift linear infinite;
+}
+@keyframes cloud-drift {
+  from {
+    transform: translateX(-200px);
+  }
+  to {
+    transform: translateX(1500px);
+  }
+}
+/* 画面を横切る鳥（js/top.js） */
+.crossing-bird {
+  position: absolute;
+  left: 0;
+  z-index: 4;
+  width: clamp(72px, 11vw, 120px);
+  height: auto;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ---------- はじめの画面 ---------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 96px 24px clamp(200px, 24vw, 300px);
+  background:
+    radial-gradient(ellipse 55% 45% at 12% 18%, rgba(178, 222, 214, 0.55), transparent 70%),
+    radial-gradient(ellipse 45% 40% at 88% 12%, rgba(206, 232, 196, 0.6), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 80% 78%, rgba(170, 216, 224, 0.45), transparent 70%),
+    radial-gradient(ellipse 40% 35% at 20% 85%, rgba(250, 232, 190, 0.5), transparent 70%), #fbf8f1;
+}
+.hero .sparkles {
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 70%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 70%, transparent 100%);
+}
+.hero .ornament {
+  perspective: 600px;
+}
+.hero-bird {
+  position: absolute;
+  top: 14px;
+  right: 4%;
+  z-index: 2;
+  width: clamp(96px, 14vw, 150px);
+  height: auto;
+  pointer-events: none;
+}
+.hero-card {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 40px 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  text-align: center;
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.78);
+  box-shadow: 0 8px 30px rgba(59, 154, 157, 0.1);
+}
+.hero-logo {
+  display: block;
+  width: 100%;
+  max-width: 380px;
+  height: auto;
+}
+/* 改行は、文のとちゅうで切れない位置（wbr と br）だけで折り返します */
+.hero-title {
+  margin: 0;
+  font-family: 'Kaisei Opti', serif;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: #3b9a9d;
+  text-wrap: balance;
+  word-break: keep-all;
+}
+/* 2行とも、途中で折れない大きさ。スマホでは、カードの左右の余白を少し使います */
+.hero-lead {
+  margin: 0 -14px;
+  font-size: calc(min(16px, (100vw - 76px) / 19.4) * var(--fit, 1));
+  line-height: 1.8;
+}
+.hero-card .button-row {
+  margin-top: 8px;
+}
+.hero-card .pecking-bird {
+  animation-delay: -1.9s;
+}
+/* 3枚の波。高さの位置は js/top.js が見出しに合わせて決めます */
+.waves {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.wave {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+}
+.wave svg {
+  display: block;
+  flex: none;
+  width: 100%;
+  height: 150px;
+}
+.wave i {
+  display: block;
+  flex: 1;
+  margin-top: -1px;
+}
+.wave-back {
+  top: 42%;
+  opacity: 0.55;
+}
+.wave-back i {
+  background: #cde9e8;
+}
+.wave-back .wave-line {
+  animation-duration: 40s;
+}
+.wave-middle {
+  top: 62%;
+  opacity: 0.45;
+}
+.wave-middle i {
+  background: #b9e0df;
+}
+.wave-middle .wave-line {
+  animation-duration: 30s;
+}
+.wave-front {
+  top: calc(100% - 148px);
+}
+.wave-front i {
+  background: #fbf8f1;
+}
+.wave-front .wave-line {
+  animation-duration: 52s;
+}
+.wave-line {
+  animation-name: wave-flow-left;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+.wave-line.flows-right {
+  animation-name: wave-flow-right;
+}
+@keyframes wave-flow-left {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-1440px);
+  }
+}
+@keyframes wave-flow-right {
+  from {
+    transform: translateX(-1440px);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+.wave-rocking {
+  animation: wave-rock 9s ease-in-out infinite;
+}
+.wave-middle.wave-rocking {
+  animation-delay: -4s;
+}
+@keyframes wave-rock {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* ---------- ものがたり ---------- */
+.story-heading {
+  position: relative;
+  overflow: hidden;
+  padding: 160px 24px 0;
+  text-align: center;
+  background: linear-gradient(180deg, #fbf8f1 0%, #eef7f5 55%, #e6f4f3 100%);
+}
+.story-heading .section-title {
+  font-size: 30px;
+}
+.story-scene {
+  position: relative;
+  overflow: hidden;
+  padding: 96px 24px;
+}
+.story-scene-gather {
+  background: #e6f4f3;
+}
+.story-scene-choose {
+  background: linear-gradient(180deg, #e6f4f3 0, #fbeff0 220px);
+}
+.story-scene-make {
+  background: linear-gradient(180deg, #fbeff0 0, #faf4e0 220px);
+}
+.story .spinning {
+  display: block;
+}
+.ornament-row {
+  position: absolute;
+  top: 28px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+}
+.ornament-row > div {
+  perspective: 500px;
+}
+.story-logo {
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  perspective: 700px;
+}
+.story-logo img {
+  width: 120px;
+  height: auto;
+  animation-duration: 12s;
+}
+.story-text {
+  position: relative;
+  max-width: 560px;
+  margin: 0 auto;
+  text-align: center;
+}
+.story-title {
+  margin: 0;
+  font-family: 'Kaisei Opti', serif;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: #3b9a9d;
+  text-wrap: balance;
+}
+/* いちばん長い行（19文字）が、画面の幅におさまる大きさ。3つの場面で同じ。
+   --fit は、スマホの文字サイズを大きくしている人のために js/top.js が決めます（ふだんは1） */
+.story-lines {
+  margin: 36px 0 0;
+  font-size: calc(min(20px, (100vw - 48px) / 19.4) * var(--fit, 1));
+  line-height: 2.2;
+}
+.story-line {
+  display: block;
+}
+.is-ready .story-line,
+.is-ready .hero-lead {
+  white-space: nowrap;
+}
+
+/* ---------- 地面と、落ちてくる羽根（js/top.js） ---------- */
+.ground {
+  position: relative;
+  z-index: 3;
+  margin-top: -1px;
+  padding-top: 96px;
+  overflow-x: clip; /* 羽根のきらきらが、スマホで画面の横にはみ出さないように */
+  background: #faf4e0;
+}
+.ground-edge {
+  display: block;
+  width: 100%;
+  height: 56px;
+}
+.ground-soil {
+  height: 300px;
+  background:
+    radial-gradient(ellipse 18% 30% at 14% 40%, rgba(176, 124, 88, 0.55), transparent 70%),
+    radial-gradient(ellipse 22% 26% at 46% 62%, rgba(120, 72, 44, 0.35), transparent 70%),
+    radial-gradient(ellipse 16% 34% at 78% 30%, rgba(182, 132, 96, 0.5), transparent 70%),
+    radial-gradient(ellipse 30% 20% at 64% 88%, rgba(176, 124, 88, 0.4), transparent 70%), #8f5a3c;
+}
+.ground-fade {
+  height: 220px;
+  background: linear-gradient(180deg, #8f5a3c 0%, #c9a98e 45%, #fbf8f1 100%);
+}
+.feather {
+  position: absolute;
+  top: 192px;
+  left: 84%;
+  z-index: 6;
+  width: 64px;
+  height: 64px;
+  margin-left: -32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  opacity: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+.feather.is-visible {
+  opacity: 1;
+}
+.feather svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.feather:focus-visible {
+  outline: 2px solid #fbf1cc;
+  outline-offset: 4px;
+  border-radius: 50%;
+}
+.feather .feather-glitter {
+  position: absolute;
+  width: 64px;
+  height: 64px;
+  opacity: 0;
+  pointer-events: none;
+  filter: drop-shadow(0 0 4px rgba(255, 246, 200, 0.95));
+}
+.feather.has-landed .feather-glitter {
+  animation: glitter 2.8s ease-in-out infinite;
+}
+@keyframes glitter {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  6% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  13% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  20% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+  28% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+}
+
+/* ---------- 羽根を押すとひらく手紙「ヨリドリについて」 ---------- */
+.letter-section {
+  padding: 96px 24px;
+  background: linear-gradient(180deg, #faf4e0 0, #fbf8f1 220px);
+}
+.is-ready .letter-section {
+  display: none; /* JavaScriptが動くときは、手紙の中に入れて見せます */
+}
+.letter {
+  position: relative;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 8px 4px 28px;
+}
+.letter-back-sheet {
+  position: absolute;
+  inset: 24px 0 0 22px;
+  border-radius: 4px;
+  background: #ffffff
+    repeating-linear-gradient(180deg, transparent 0, transparent 31px, #d9d2c3 31px, #d9d2c3 32px) 0 48px;
+  box-shadow: 0 2px 6px rgba(81, 79, 80, 0.12);
+  transform: rotate(3deg);
+}
+.letter-sheet {
+  position: relative;
+  padding: 56px 44px 52px;
+  border-radius: 4px;
+  background: #fffdf7;
+  box-shadow: 0 2px 8px rgba(81, 79, 80, 0.14);
+  transform: rotate(-1.5deg);
+}
+/* 便せんのふちの木の実。場所と向きは HTML の style に書いています */
+.letter-ornament {
+  position: absolute;
+  line-height: 0;
+  transform: translate(-50%, -50%) rotate(var(--angle));
+}
+.letter-body {
+  position: relative;
+  padding: 4px 4px 0;
+  background-image: repeating-linear-gradient(
+    180deg,
+    transparent 0,
+    transparent 31px,
+    #e8e0cf 31px,
+    #e8e0cf 32px
+  );
+}
+.letter-body .section-label {
+  line-height: 32px;
+}
+.letter-body .section-title {
+  margin: 0;
+  line-height: 32px;
+}
+.letter-body p {
+  margin: 32px 0 0;
+  font-size: 16px;
+  line-height: 32px;
+}
+.letter-body .letter-sign {
+  font-weight: 400;
+  text-align: right;
+}
+.letter-dialog {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+.letter-dialog[hidden] {
+  display: none;
+}
+.letter-dialog-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(59, 58, 59, 0.45);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+}
+.letter-dialog-box {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  max-height: calc(100vh - 48px);
+  padding: 24px 12px;
+  overflow: auto;
+  animation: letter-open 0.7s cubic-bezier(0.2, 1, 0.4, 1) both;
+}
+@keyframes letter-open {
+  from {
+    opacity: 0;
+    transform: translateY(40px) rotate(-4deg) scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.letter-dialog-close {
+  position: absolute;
+  top: 0;
+  right: 6px;
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  font-size: 24px;
+  line-height: 44px;
+  color: #514f50;
+  background: #fffdf7;
+  box-shadow: 0 2px 6px rgba(81, 79, 80, 0.2);
+  cursor: pointer;
+}
+
+/* ---------- 作品のコーナー ---------- */
+.gallery,
+.makers {
+  overflow: hidden;
+}
+.gallery .sparkles {
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
+}
+.gallery .section-inner {
+  gap: 28px;
+}
+
+/* ---------- つくり手 ---------- */
+.makers .section-inner {
+  max-width: 760px;
+}
+.maker-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+.maker-card {
+  position: relative;
+  padding: 10px 10px 16px;
+  border-radius: 12px;
+  background: #ffffff;
+}
+.maker-bird {
+  position: absolute;
+  top: -14px;
+  left: -8px;
+  z-index: 1;
+  width: 56px;
+  height: auto;
+}
+.maker-picture {
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: #fbeff0;
+}
+.maker-card:last-child .maker-bird {
+  width: 50px;
+  animation-delay: -1.2s;
+}
+.maker-card:last-child .maker-picture {
+  background: #e3f3ec;
+}
+.maker-icon {
+  width: 72%;
+  height: auto;
+  border-radius: 50%;
+}
+.maker-name {
+  margin: 10px 4px 0;
+  font-size: 18px;
+  font-weight: 500;
+  color: #3b3a3b;
+}
+.maker-role {
+  margin: 0 4px;
+  font-size: 13px;
+  font-weight: 400;
+  color: #3b9a9d;
+}
+.maker-text {
+  margin: 6px 4px 0;
+  font-size: 16px;
+  line-height: 1.8;
+}
+.maker-link {
+  display: inline-block;
+  margin: 6px 4px 0;
+  padding: 6px 0;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+/* ---------- お買いもの ---------- */
+.shop .section-inner {
+  max-width: 720px;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+}
+.shop .section-title {
+  margin: 0;
+}
+.shop .button-row {
+  width: 100%;
+}
+
+/* ---------- 動きを減らす設定の人には、動かさない ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .sparkle {
+    opacity: 0.6;
+    animation: none;
+  }
+  .spinning,
+  .floating,
+  .drifting-cloud,
+  .wave-line,
+  .wave-rocking,
+  .letter-dialog-box {
+    animation: none;
+  }
+  .feather.has-landed .feather-glitter {
+    opacity: 0.9;
+    animation: none;
+  }
+}

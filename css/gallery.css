@@ -1,0 +1,91 @@
+/* 商品ページ */
+.item {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 96px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+}
+.item-photos {
+  flex: 1 1 360px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.item-photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 800 / 906;
+  object-fit: cover;
+  border-radius: 16px;
+}
+.item-info {
+  flex: 1 1 320px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.item-title {
+  margin: 0;
+  font-family: 'Kaisei Opti', serif;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: #3b3a3b;
+}
+.item-story {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px 22px;
+  border-radius: 12px;
+  background: #e6f4f3;
+}
+.item-story-title {
+  font-family: 'Kaisei Opti', serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: #3b9a9d;
+}
+.item-story-text {
+  margin: 0;
+  font-size: 16px;
+  line-height: 2;
+}
+.item-favorite {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 20px;
+  border-radius: 12px;
+  background: #ffffff;
+}
+.item-favorite-title {
+  font-size: 18px;
+  font-weight: 500;
+  color: #3b3a3b;
+}
+.item-spec {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px 16px;
+  margin: 0;
+  font-size: 16px;
+}
+.item-spec dt {
+  font-weight: 500;
+}
+.item-spec dd {
+  margin: 0;
+}
+.item-info .button-row {
+  justify-content: flex-start;
+  margin-top: 8px;
+}
+.item-info .pecking-bird {
+  animation-delay: -1.9s;
+}

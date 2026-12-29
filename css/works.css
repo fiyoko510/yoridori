@@ -1,0 +1,71 @@
+/* 絵本・ゲームの紹介ページ */
+.reading-page {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 64px 24px 96px;
+}
+.work {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px 20px;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 2px 10px rgba(81, 79, 80, 0.06);
+}
+.work-title {
+  margin: 0;
+  font-family: 'Kaisei Opti', serif;
+  font-size: 21px;
+  font-weight: 700;
+  color: #3b3a3b;
+}
+.work-lead {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.9;
+  color: #3b9a9d;
+}
+.work-pictures {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.work-picture {
+  flex: 1 1 220px;
+  min-width: 0;
+  margin: 0;
+}
+.work-picture img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(81, 79, 80, 0.12);
+}
+.work-picture figcaption {
+  margin-top: 4px;
+  font-size: 13px;
+  text-align: center;
+  color: #6b6768;
+}
+.work-subtitle {
+  margin: 4px 0 0;
+  font-family: 'Kaisei Opti', serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: #3b9a9d;
+}
+.work-text,
+.work-list {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.9;
+}
+.work-list {
+  padding-left: 1.2em;
+}
+.work .button-row {
+  margin-top: 4px;
+}

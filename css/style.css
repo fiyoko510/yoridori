@@ -1,0 +1,435 @@
+/* ========================================
+   すべてのページで使うもの
+   ======================================== */
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  background: #fbf8f1;
+}
+a {
+  color: #3b9a9d;
+}
+a:hover {
+  color: #2f7f82;
+}
+.page {
+  position: relative;
+  min-height: 100vh;
+  font-family: 'Kiwi Maru', serif;
+  font-weight: 300;
+  color: #514f50;
+  background: #fbf8f1;
+}
+
+/* ---------- ヘッダー ---------- */
+.site-header {
+  background: rgba(251, 248, 241, 0.92);
+  border-bottom: 1px solid #e3eeeb;
+}
+.site-header-inner {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 12px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.site-header-logo {
+  display: block;
+}
+.site-header-logo img {
+  display: block;
+  width: auto;
+  height: 44px;
+}
+.back-link {
+  padding: 10px 0;
+  font-size: 15px;
+  font-weight: 400;
+  text-decoration: none;
+}
+
+/* ---------- 見出しと背景 ---------- */
+.section {
+  padding: 96px 24px;
+}
+.section-mint {
+  background: linear-gradient(180deg, #fbf8f1 0, #e6f4f3 220px);
+}
+.section-cream {
+  background: linear-gradient(180deg, #e6f4f3 0, #fbf8f1 220px);
+}
+.section-label {
+  font-family: 'Quicksand', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: #3b9a9d;
+}
+.text {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.8;
+}
+.more-works {
+  text-align: center;
+}
+
+/* ---------- 糸のボタン ---------- */
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px 120px;
+}
+.rope-button {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  gap: 2px;
+  min-height: 48px;
+  padding: 4px 12px;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.rope-button-label {
+  font-family: 'Kaisei Opti', serif;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  text-align: center;
+  color: #3b9a9d;
+  -webkit-text-stroke: 5px #ffffff;
+  paint-order: stroke fill;
+  transition: color 0.15s;
+}
+.rope-button-line {
+  display: block;
+  align-self: center;
+  width: calc(100% + 64px);
+  min-width: 220px;
+  margin: 0 -32px;
+}
+.rope-button-line path {
+  stroke: #514f50;
+  transition: stroke 0.15s;
+}
+.rope-button:hover .rope-button-label,
+.rope-button:active .rope-button-label {
+  color: #c9708f;
+}
+.rope-button:hover .rope-button-line path,
+.rope-button:active .rope-button-line path {
+  stroke: #f4b3c2;
+}
+/* ボタンの横でついばむ鳥 */
+.pecking-bird {
+  position: absolute;
+  left: -44px;
+  bottom: 6px;
+  width: 36px;
+  height: auto;
+  pointer-events: none;
+  transform-origin: 45% 95%;
+  animation: peck 2.8s ease-in-out -0.1s infinite;
+}
+@keyframes peck {
+  0%,
+  55%,
+  65%,
+  75%,
+  100% {
+    transform: rotate(0);
+  }
+  60%,
+  70% {
+    transform: rotate(28deg);
+  }
+}
+
+/* ---------- フッター ---------- */
+.site-footer {
+  padding: 96px 24px;
+  text-align: center;
+  background: linear-gradient(180deg, #e6f4f3 0, #fbf8f1 220px);
+}
+.site-footer-inner {
+  max-width: 1040px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.site-footer-logo img {
+  width: auto;
+  height: 56px;
+}
+.footer-catch {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.8;
+}
+.footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 20px;
+  font-size: 13px;
+  font-weight: 400;
+}
+.footer-nav a {
+  padding: 10px 0;
+}
+.footer-note {
+  margin: 8px 0 0;
+  font-size: 12px;
+  line-height: 1.8;
+  color: #6b6768;
+}
+.footer-policy {
+  font-size: 12px;
+}
+.footer-policy a {
+  display: inline-block;
+  padding: 10px 0;
+}
+.copyright {
+  font-family: 'Quicksand', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  color: #6b6768;
+}
+
+/* ---------- スクロールすると、ふわっと出てくる（js/common.js） ---------- */
+.fade-in {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 1s ease,
+    transform 1s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+.fade-in.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- 画面を押すと、花や木の実がはじける（js/common.js） ---------- */
+.burst-light {
+  position: absolute;
+  z-index: 50;
+  width: 12px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ffe7a0;
+  box-shadow: 0 0 6px rgba(255, 244, 215, 0.9);
+  pointer-events: none;
+  animation: burst 0.7s cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
+}
+.burst-light-mint {
+  background: #bfe3e2;
+}
+.burst-ornament {
+  position: absolute;
+  z-index: 50;
+  line-height: 0;
+  pointer-events: none;
+  animation: burst 0.9s cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
+}
+.burst-ornament svg {
+  display: block;
+}
+@keyframes burst {
+  0% {
+    transform: translate(-50%, -50%) rotate(var(--angle)) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) translate(var(--move-x), var(--move-y)) rotate(var(--angle)) scale(0.3);
+    opacity: 0;
+  }
+}
+
+/* ---------- minneや作品のページへ行くとき、雲の中を抜ける（js/common.js） ----------
+   画面が青白くかすみ、もやと物語のかけらが手前へ流れて、ふわっと明るいところへ出ます */
+.cloud-warp {
+  --warp-time: 1.2s; /* js/common.js が、行き先に合わせて書きかえる */
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow: hidden;
+}
+.cloud-warp-haze,
+.cloud-warp-light {
+  position: absolute;
+  inset: 0;
+}
+/* 雲の中の、うすい青みの白 */
+.cloud-warp-haze {
+  background: linear-gradient(100deg, #c5cce0 0%, #cbd4e2 35%, #ccd7e1 65%, #c3ccd8 100%);
+  animation: cloud-warp-haze var(--warp-time) ease-out both;
+}
+/* 流れるもや（絵は js/common.js の drawMist）。1枚ずつ向きと出てくる時間を変えて、同じ形に見えないようにする */
+.cloud-warp-mist {
+  --turn: 0deg;
+  --start: 0; /* 出てくる時間（0 = はじめ、1 = おわり） */
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 32vmax;
+  height: 32vmax;
+  margin: -16vmax 0 0 -16vmax;
+  will-change: transform, opacity;
+  animation: cloud-warp-mist calc(var(--warp-time) * 0.62) linear calc(var(--warp-time) * var(--start)) both;
+}
+.cloud-warp-mist:nth-child(3) {
+  --turn: 160deg;
+  --start: 0.07;
+}
+.cloud-warp-mist:nth-child(4) {
+  --turn: 35deg;
+  --start: 0.14;
+}
+.cloud-warp-mist:nth-child(5) {
+  z-index: 2; /* うしろの3枚は、かけらの手前を流れる */
+  --turn: 205deg;
+  --start: 0.22;
+}
+.cloud-warp-mist:nth-child(6) {
+  z-index: 2;
+  --turn: -25deg;
+  --start: 0.29;
+}
+.cloud-warp-mist:nth-child(7) {
+  z-index: 2;
+  --turn: 140deg;
+  --start: 0.38;
+}
+/* 物語のかけら。まんなかで小さく、外へ行くほど大きく速くなる */
+.cloud-warp-piece {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 1;
+  --size: clamp(58px, 7vmax, 96px);
+  width: var(--size);
+  height: var(--size);
+  margin: calc(var(--size) / -2) 0 0 calc(var(--size) / -2);
+  will-change: transform, opacity;
+  animation: cloud-warp-piece calc(var(--warp-time) * 0.65) cubic-bezier(0.5, 0.1, 0.85, 0.6)
+    calc(var(--warp-time) * var(--start)) both;
+}
+.cloud-warp-piece svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* 雲を抜けたところ。真っ白にはせず、青みを残す */
+.cloud-warp-light {
+  z-index: 3;
+  background: radial-gradient(circle at 50% 45%, #e9eff6 0%, #dbe3ed 55%, #ced7e3 100%);
+  animation: cloud-warp-light var(--warp-time) ease-in-out both;
+}
+/* もどってきたときは、雲が晴れるように消える */
+.cloud-warp.is-clearing {
+  opacity: 0;
+  transition: opacity 0.7s ease-out;
+  pointer-events: none;
+}
+/* 作品・商品のページに着いたとき、もやが晴れる（js/landing.js）。動きは1回きりで、自然に消える */
+.is-landing::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 60% 26% at 22% 30%, rgba(238, 243, 249, 0.8), rgba(238, 243, 249, 0) 100%),
+    radial-gradient(ellipse 55% 24% at 80% 68%, rgba(238, 243, 249, 0.8), rgba(238, 243, 249, 0) 100%),
+    radial-gradient(circle at 50% 45%, #e9eff6 0%, #dbe3ed 55%, #ced7e3 100%);
+  animation: clouds-clear 0.7s ease-out both;
+}
+@keyframes clouds-clear {
+  from {
+    transform: scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: scale(1.6);
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+/* 雲の下のページの動きは、いったん止める */
+.is-warping .page * {
+  animation-play-state: paused !important;
+}
+@keyframes cloud-warp-haze {
+  0% {
+    opacity: 0;
+  }
+  50%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes cloud-warp-mist {
+  0% {
+    transform: rotate(var(--turn)) scale(2.8);
+    opacity: 0;
+  }
+  35% {
+    opacity: 1;
+  }
+  100% {
+    transform: rotate(var(--turn)) scale(9.6);
+    opacity: 0;
+  }
+}
+@keyframes cloud-warp-piece {
+  0% {
+    transform: scale(0.08);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  75% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--to-x), var(--to-y)) rotate(var(--spin)) scale(1.7);
+    opacity: 0;
+  }
+}
+@keyframes cloud-warp-light {
+  0%,
+  50% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* ---------- 動きを減らす設定の人には、動かさない ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .pecking-bird {
+    animation: none;
+  }
+  .is-landing::after,
+  .burst-light,
+  .burst-ornament {
+    display: none;
+  }
+}
